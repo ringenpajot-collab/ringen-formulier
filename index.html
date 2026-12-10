@@ -1,9 +1,576 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestelformulier Ringen Pajot v1.0</title>
+
+<style>
+
+:root{
+    --primary:#0056a6;
+    --success:#198754;
+    --danger:#dc3545;
+    --light:#f4f6f8;
+    --border:#dfe3e8;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:var(--light);
+    font-family:Arial,sans-serif;
+    padding:15px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+h1{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+h2{
+    color:var(--primary);
+    font-size:1.3rem;
+}
+
+fieldset{
+    border:4px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:20px;
+}
+p {
+    margin: 6px;
+}
+
+legend{
+    font-weight:600;
+    color:var(--primary);
+    font-size:1.3rem !important;
+    padding:0 12px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    min-height:48px;
+    font-size:16px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.grid-full{
+    grid-column:1 / -1;
+}
+
+.ring-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:10px;
+    background:#fafafa;
+}
+
+.ring-row{
+    display:flex;
+    gap:10px;
+}
+
+.ring-row > div{
+    flex:1;
+}
+.total,
+#totaal, .highlight{
+    font-size:36px;
+    font-weight:700;
+    color:var(--success);
+}
+
+.btn{
+    border:none;
+    border-radius:6px;
+    min-height:48px;
+    padding:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn-add{
+    background:var(--success);
+    color:white;
+    width:100%;
+    margin-top:10px;
+}
+.btn-delete-inline{
+    background:var(--danger);
+    color:white;
+    border:none;
+    border-radius:6px;
+    width:60px;
+    min-height:48px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.ring-row{
+    display:flex;
+    gap:10px;
+    align-items:flex-end;
+}
+
+.btn-send{
+    background:var(--primary);
+    color:white;
+    width:100%;
+    font-size:18px;
+    font-weight:bold;
+    margin-top: 20px;
+}
+
+.summary{
+    background:#e0f2fe;
+    border:3px solid #0284c7;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:10px;
+    font-size: 1.05em;
+}
+
+
+.info{
+    color:#666;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .ring-row{
+        flex-direction:column;
+    }
+}
+
+
+.radio-option{
+    display:block;
+    margin-bottom:10px;
+    font-weight:normal;
+    cursor:pointer;
+}
+
+.radio-option input[type="radio"]{
+    width:auto;
+    min-height:auto;
+    margin-right:8px;
+    vertical-align:middle;
+}
+
+.ring-header{
+    display:flex;
+    gap:10px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#000000;
+}
+
+.ring-header > div:nth-child(1){
+    flex:1;
+}
+
+.ring-header > div:nth-child(2){
+    flex:1;
+}
+
+.ring-header > div:nth-child(3){
+    width:50px;
+}
+</style>
+</head>
 <body>
 
+<div class="container">
+
+<h1>Bestelformulier Ringen Pajot</h1>
+
+
+
+<form
+  id="bestelformulier"
+  action="https://forminit.com/f/8sj71pej4m4"
+  method="POST">
+
+<input type="hidden" name="formulier" value="Bestelling Ringen Pajot">
+
+<input type="hidden" id="aantalHidden"
+       name="Aantal ringen"
+       value="0">
+
+<input type="hidden"
+       name="_redirect"
+       value="https://ringenpajot.be/bedankt.html">
+
+<input type="hidden" id="subtotaalHidden"
+       name="Subtotaal"
+       value="0">
+
+<input type="hidden" id="verzendHidden"
+       name="Verzendkosten"
+       value="0">
+
+<input type="hidden" id="totaalHidden"
+       name="Totaal te betalen"
+       value="0">
+
+<fieldset>
+
+<legend>Klantgegevens</legend>
+
+<div class="grid">
+
+<div>
+<label>Naam *</label>
+<input type="text" name="fi-sender-fullName" required>
+</div>
+
+<div>
+<label>E-mail *</label>
+<input type="email" name="fi-sender-email" required>
+</div>
+
+<div>
+<label>Telefoon *</label>
+<input type="text" name="fi-text-phone" required>
+</div>
+
+<div>
+<label>Bankrekening </label>
+<input type="text" name="fi-text-account">
+</div>
+
+<div class="grid-full">
+<label>Straat + Nummer *</label>
+<input type="text" name="fi-text-street" required>
+</div>
+
+<div>
+<label>Postcode *</label>
+<input type="text" name="fi-text-postalcode" required>
+</div>
+
+<div>
+<label>Gemeente *</label>
+<input type="text" name="fi-text-city" required>
+</div>
+
+<div>
+<input
+    type="hidden"
+    name="fi-text-bestelling"
+    id="fi-text-bestelling">
+</div>
+
+
+</fieldset>
+
+<fieldset>
+
+<legend>Duiven</legend>
+
+<div class="ring-header">
+    <div>Ringmaat</div>
+    <div>Aantal</div>
+    <div></div>
+</div>
+
+<div id="duiven"></div>
+
+<button
+type="button"
+class="btn btn-add"
+onclick="addCard('duiven')">
++ Ringmaat Duiven toevoegen
+</button>
+
+</fieldset>
+
+
+<fieldset>
+
+<legend>Groothoen, Krielen, Park- & Watervogels</legend>
+
+
+
+<div class="ring-header">
+    <div>Ringmaat</div>
+    <div>Aantal</div>
+    <div></div>
+</div>
+
+<div id="groothoen"></div>
+
+<button
+type="button"
+class="btn btn-add"
+onclick="addCard('groothoen')">
++ Ringmaat GH, KR, PV & WV toevoegen
+</button>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Leveringswijze</legend>
+
+    <label class="radio-option">
+        <input
+            type="radio"
+            name="verzendkost"
+  	    required 
+            value="0"
+            onchange="bereken()">
+        Afhalen (€0)
+    </label>
+
+    <label class="radio-option">
+        <input
+            type="radio"
+            name="verzendkost"
+            value="9"
+            onchange="bereken()">
+        Verzending België (€9)
+    </label>
+
+    <label class="radio-option">
+        <input
+            type="radio"
+            name="verzendkost"
+            value="15"
+            onchange="bereken()">
+        Verzending Buitenland (€15)
+    </label>
+
+</fieldset>
+
+<div class="summary">
+    
+    <p>
+        Aantal ringen:
+        <span id="aantalRingen">0</span> <span>  (€ </span> <span id=subtotaal>0.00</span><span>)</span)
+    </p>
+
+    <p>
+        Verzendkosten:
+        € <span id="verzendkosten">0.00</span>
+    </p>
+
+    <p>
+        Totaal te betalen:
+        <span class="highlight"> € </span> <strong id="totaal">0.00</strong>
+    </p>
+</div>
+<button
+type="submit"
+class="btn btn-send">
+Bestelling verzenden
+</button>
+
+</form>
+
+</div>
+
 <script>
-alert("Hallo");
+alert("script geladen");
+const PRIJS = 0.25;
+const DUIVEN = [
+"--Kies--","6 mm","7 mm","8 mm","9 mm","10 mm",
+"11 mm","12 mm","13 mm","14 mm","15 mm"
+];
+const GROOTHOEN = [
+"--Kies--", "4 mm","5 mm","6 mm","7 mm","8 mm","9 mm",
+"10 mm","11 mm","12 mm","13 mm","14 mm","15 mm",
+"16 mm","17 mm","18 mm","19 mm","20 mm","21 mm",
+"22 mm","23 mm","24 mm","25 mm","26 mm","27 mm",
+"28 mm","29 mm","30 mm","31 mm","32 mm"
+];
+function opties(maten){
+    return maten.map(
+        m => `<option value="${m}">${m}</option>`
+    ).join('');
+}
+function addCard(type){
+    alert("addCard: " + type);
+    const container =
+        document.getElementById(type);
+    const maten =
+        type === 'duiven'
+        ? DUIVEN
+        : GROOTHOEN;
+    const categorieNaam =
+        type === 'duiven'
+        ? 'Duiven'
+        : 'Groothoen';
+    const div =
+        document.createElement('div');
+    div.className = 'ring-card';
+    div.innerHTML = `
+        <input
+            type="hidden"
+            name="bestellingen[][categorie]"
+            value="${categorieNaam}">
+        <div class="ring-row">
+            <div>
+    <select name="bestellingen[][maat]">
+        ${opties(maten)}
+    </select>
+</div>
+<div>
+    <input
+        type="number"
+        name="bestellingen[][aantal]"
+        min="5"
+        step="5"
+        value="5"
+        class="aantal"
+        oninput="bereken()">
+</div>
+            <button
+                type="button"
+                class="btn-delete-inline"
+                onclick="removeCard(this)"
+                title="Verwijderen">
+                ✖
+            </button>
+        </div>
+    `;
+    container.appendChild(div);
+    bereken();
+}
+function removeCard(button){
+    button.closest('.ring-card').remove();
+    bereken();
+}
+function bereken(){
+    let aantal = 0;
+    document.querySelectorAll('.aantal')
+    .forEach(el => {
+        aantal += Number(el.value || 0);
+    });
+    const geselecteerdeVerzending =
+    document.querySelector(
+        'input[name="verzendkost"]:checked'
+    );
+const verzend =
+    geselecteerdeVerzending
+    ? Number(geselecteerdeVerzending.value)
+    : 0;
+    const subtotaal =
+        aantal * PRIJS;
+    const totaal =
+        (aantal * PRIJS) + verzend;
+    document.getElementById('aantalRingen')
+        .innerText = aantal;
+    document.getElementById('verzendkosten')
+        .innerText = verzend.toFixed(2);
+    document.getElementById('totaal')
+        .innerText = totaal.toFixed(2);
+    document.getElementById('subtotaal')
+        .innerText = subtotaal.toFixed(2);
+document.getElementById('aantalHidden').value =
+    aantal;
+document.getElementById('subtotaalHidden').value =
+    subtotaal.toFixed(2);
+document.getElementById('verzendHidden').value =
+    verzend.toFixed(2);
+document.getElementById('totaalHidden').value =
+    totaal.toFixed(2);
+}
+document
+.getElementById('bestelformulier')
+.addEventListener('submit', function(e){
+    const aantallen =
+        document.querySelectorAll('.aantal');
+    for (const input of aantallen) {
+    const v = Number(input.value);
+    if (!input.value || isNaN(v) || v < 5) {
+        alert('Aantal moet minstens 5 zijn.');
+        input.focus();
+        e.preventDefault();
+        return;
+    }
+    if (v % 5 !== 0) {
+        alert('Alle aantallen moeten veelvouden van 5 zijn.');
+        input.focus();
+        e.preventDefault();
+        return;
+        }
+    }
+ // Controle ringmaten
+    const maten = document.querySelectorAll(
+        'select[name="bestellingen[][maat]"]'
+    );
+    for (const select of maten) {
+        if (select.value === '--Kies--') {
+            alert('Gelieve voor elke bestelling een ringmaat te selecteren.');
+            select.focus();
+            e.preventDefault();
+            return;
+        }
+    }
+let details = `
+Categorie | Ringmaat | Aantal
+--------------------------------
+`;
+document.querySelectorAll('.ring-card')
+.forEach(card => {
+    const categorie =
+        card.querySelector(
+            'input[name="bestellingen[][categorie]"]'
+        ).value;
+    const maat =
+        card.querySelector(
+            'select[name="bestellingen[][maat]"]'
+        ).value;
+    const aantal =
+        card.querySelector('.aantal').value;
+    details +=
+        `${categorie} | ${maat} | ${aantal}\n`;
+});
+console.log(details);
+document.getElementById('fi-text-bestelling').value =
+    details;
+});
+addCard('duiven');
+addCard('groothoen');
+bereken();
 </script>
 
 </body>
