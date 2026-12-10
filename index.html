@@ -243,11 +243,11 @@ select{
        value="0">
 
 <input type="hidden" id="verzendHidden"
-       name="Verzendkosten"
+       name="fi-text-Verzendkosten"
        value="0">
 
 <input type="hidden" id="totaalHidden"
-       name="Totaal te betalen"
+       name="fi-text-totaal"
        value="0">
 
 <fieldset>
@@ -268,34 +268,41 @@ select{
 
 <div>
 <label>Telefoon *</label>
-<input type="text" name="fi-text-phone" required>
+<input type="text" name="fi-text-Telefoon" required>
 </div>
 
 <div>
 <label>Bankrekening </label>
-<input type="text" name="fi-text-account">
+<input type="text" name="fi-text-Bankrekening">
 </div>
 
 <div class="grid-full">
 <label>Straat + Nummer *</label>
-<input type="text" name="fi-text-street" required>
+<input type="text" name="fi-text-Straat" required>
 </div>
 
 <div>
 <label>Postcode *</label>
-<input type="text" name="fi-text-postalcode" required>
+<input type="text" name="fi-text-Postcode" required>
 </div>
 
 <div>
 <label>Gemeente *</label>
-<input type="text" name="fi-text-city" required>
+<input type="text" name="fi-text-Gemeente" required>
 </div>
+
+<div class="grid-full">
+<label>Opmerking</label>
+<input type="text" name="fi-text-Opmerking">
+</div>
+
+
 
 <div>
 <input
     type="hidden"
-    name="fi-text-bestelling"
-    id="fi-text-bestelling">
+    name="fi-text-Bestelling"
+    id="fi-text-Bestelling">
 </div>
 
 
@@ -395,8 +402,8 @@ onclick="addCard('groothoen')">
     <p>
         Totaal te betalen:
         <span class="highlight"> € </span> <strong id="totaal">0.00</strong> 
-        op BE95 2930 0208 5858 De Pajottenlanders vzw, 
-        Meersstraat 106, 1742 Ternat
+        op BE95 2930 0208 5858 BIC GEBABEBB onv </p>
+        <P> De Pajottenlanders vzw, Meersstraat 106, 1742 Ternat
     </p>
 </div>
 <button
@@ -565,11 +572,11 @@ document.querySelectorAll('.ring-card')
         `${categorie} | ${maat} | ${aantal}\n`;
 });
 console.log(details);
-document.getElementById('fi-text-bestelling').value =
+document.getElementById('fi-text-Bestelling').value =
     details;
 });
-addCard('duiven');
-addCard('groothoen');
+//addCard('duiven');
+//addCard('groothoen');
 bereken();
 </script>
 
