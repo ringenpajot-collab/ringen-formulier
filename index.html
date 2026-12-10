@@ -408,7 +408,6 @@ Bestelling verzenden
 </div>
 
 <script>
-alert("script geladen");
 const PRIJS = 0.25;
 const DUIVEN = [
 "--Kies--","6 mm","7 mm","8 mm","9 mm","10 mm",
@@ -427,8 +426,7 @@ function opties(maten){
     ).join('');
 }
 function addCard(type){
-    alert("addCard: " + type);
-    const container =
+        const container =
         document.getElementById(type);
     const maten =
         type === 'duiven'
