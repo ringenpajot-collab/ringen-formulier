@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bestelformulier Ringen Pajot v1.0</title>
+<title>Bestelformulier Ringen Pajot v1.3</title>
 
 <style>
 
@@ -213,6 +213,39 @@ select{
 .ring-header > div:nth-child(3){
     width:50px;
 }
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:9999;
+}
+
+.modal-box{
+    background:#fff;
+    max-width:500px;
+    margin:50px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+
+.modal-box h2{
+    color:#198754;
+    margin-top:0;
+}
+
+.modal-box button{
+    background:#198754;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+
 </style>
 </head>
 <body>
@@ -226,8 +259,11 @@ select{
 <form
   id="bestelformulier"
   action="https://forminit.com/f/8sj71pej4m4"
-  method="POST">
-
+  method="POST"
+  onsubmit=" var totaal = document.getElementById('totaalHidden').value; 
+  setTimeout(function(){ toonBevestiging(totaal); }, 200); return false; "
+>
+ 
 <input type="hidden" name="formulier" value="Bestelling Ringen Pajot">
 
 <input type="hidden" id="aantalHidden"
@@ -247,8 +283,12 @@ select{
        value="0">
 
 <input type="hidden" id="totaalHidden"
-       name="fi-text-totaal"
+       name="fi-text-totaal te betalen"
        value="0">
+<input type="hidden" id="betaalinstructieHidden"
+       name="fi-text-betaalinstructie"
+       value="De bestelling zal worden uitgevoerd na betaling op rekeningnr BE95 2930 0208 5858 (BIC: GEBABEBB) 
+onv De Pajottenlanders vzw met vermelding van &quot;Bestelling ringen&quot">
 
 <fieldset>
 
@@ -398,12 +438,12 @@ onclick="addCard('groothoen')">
         Verzendkosten:
         € <span id="verzendkosten">0.00</span>
     </p>
-
+    <hr style="border:none; border-top:1px solid #cbd5e1; margin:8px 0;">
     <p>
         Totaal te betalen:
         <span class="highlight"> € </span> <strong id="totaal">0.00</strong> 
-        op BE95 2930 0208 5858 BIC GEBABEBB onv </p>
-        <P> De Pajottenlanders vzw, Meersstraat 106, 1742 Ternat
+        op BE95 2930 0208 5858 (BIC GEBABEBB) onv </p>
+        <P> De Pajottenlanders vzw, Meersstraat 106, 1742 Ternat met vermelding van &quot;Bestelling ringen&quot
     </p>
 </div>
 <button
@@ -578,7 +618,49 @@ document.getElementById('fi-text-Bestelling').value =
 //addCard('duiven');
 //addCard('groothoen');
 bereken();
-</script>
 
+function toonBevestiging(totaal){
+    
+    document.getElementById('modalTotaal').innerHTML =
+        '<strong>Totaal te betalen: € ' + totaal + '</strong>';
+
+    document.getElementById('bevestigingModal').style.display = 'block';
+}
+
+function sluitModal(){
+    document.getElementById('bevestigingModal').style.display = 'none';
+    document.getElementById('bestelformulier').submit();
+}
+
+
+
+</script>
+<div id="bevestigingModal" class="modal">
+  <div class="modal-box">
+    <h2>✅ Bestelling ontvangen</h2>
+
+    <p>
+      Hartelijk dank! We hebben je bestelformulier goed ontvangen en bezorgen je nog een bevestigingsmail.
+    </p>
+
+    <p id="modalTotaal"></p>
+
+    <p>
+      We maken de ringen klaar na ontvangst op rekeningnummer
+      <strong>BE95 2930 0208 5858</strong> (BIC: GEBABEBB)
+      van De Pajottenlanders vzw met vermelding "Bestelling ringen".
+    </p>
+
+    <p>
+    Zodra de bestelling afgewerkt is sturen we je een berichtje.
+   </p>
+    
+    <p>
+      Mvg</p>
+    <p>
+      De Pajottenlanders vzw </p>
+    <button type="button" onclick="sluitModal()">OK</button>
+  </div>
+</div>
 </body>
 </html>
